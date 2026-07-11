@@ -18,6 +18,25 @@
   color: var(--text);
 }
 
+body.theme-dark {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-soft: #1f2937;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #374151;
+  --primary: #60a5fa;
+  --primary-strong: #38bdf8;
+  --primary-soft: #1e3a8a;
+  --accent: #38bdf8;
+  --accent-soft: #0f172a;
+  --info: #38bdf8;
+  --danger: #f87171;
+  background: var(--bg);
+  color: var(--text);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -88,6 +107,43 @@ body {
 .app-header p {
   margin: 0;
   opacity: 0.9;
+}
+
+.theme-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.theme-panel h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.theme-panel p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.theme-panel button {
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.theme-panel button:hover {
+  background: var(--primary-strong);
+  transform: translateY(-1px);
 }
 
 .todo-panel {

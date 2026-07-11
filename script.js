@@ -4,10 +4,13 @@ const todoList = document.getElementById('todo-list');
 const taskCount = document.getElementById('task-count');
 const filterButtons = document.querySelectorAll('.filter-button');
 const clearCompletedButton = document.getElementById('clear-completed');
+const themeToggle = document.getElementById('theme-toggle');
 
 const storedTasks = JSON.parse(localStorage.getItem('todoTasks') || '[]');
+const storedTheme = localStorage.getItem('todoTheme') || 'light';
 let tasks = storedTasks;
 let currentFilter = 'all';
+let currentTheme = storedTheme;
 
 function saveTasks() {
   localStorage.setItem('todoTasks', JSON.stringify(tasks));
@@ -130,6 +133,26 @@ function clearCompleted() {
   saveTasks();
   renderTasks();
 }
+
+function applyTheme(theme) {
+  document.body.classList.toggle('theme-dark', theme === 'dark');
+  themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+}
+
+function saveTheme(theme) {
+  localStorage.setItem('todoTheme', theme);
+}
+
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  applyTheme(currentTheme);
+  saveTheme(currentTheme);
+}
+
+themeToggle.addEventListener('click', toggleTheme);
+
+applyTheme(currentTheme);
 
 todoForm.addEventListener('submit', (event) => {
   event.preventDefault();
