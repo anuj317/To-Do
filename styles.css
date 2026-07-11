@@ -147,6 +147,19 @@ body {
   border-radius: 18px;
   background: #f8fafc;
   border: 1px solid #e5e7eb;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  transition: opacity 0.24s ease, transform 0.24s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-item.animate {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.todo-item.removing {
+  opacity: 0;
+  transform: translateX(-8px) scale(0.98);
 }
 
 .todo-item span {

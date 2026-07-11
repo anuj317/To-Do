@@ -99,14 +99,18 @@ function renderTasks() {
     removeButton.className = 'remove';
     removeButton.textContent = 'Remove';
     removeButton.addEventListener('click', () => {
-      tasks = tasks.filter((current) => current.id !== task.id);
-      saveTasks();
-      renderTasks();
+      item.classList.add('removing');
+      setTimeout(() => {
+        tasks = tasks.filter((current) => current.id !== task.id);
+        saveTasks();
+        renderTasks();
+      }, 220);
     });
 
     actions.append(toggleButton, editButton, removeButton);
     item.append(text, actions);
     todoList.appendChild(item);
+    requestAnimationFrame(() => item.classList.add('animate'));
   });
 
   updateControls();

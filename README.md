@@ -16,6 +16,7 @@ A small HTML, CSS, and JavaScript to-do list application built for tracking task
 - Edit tasks inline via prompt
 - Filter tasks by all / active / completed
 - Clear completed tasks
+- Smooth add and remove animations
 - Tasks are saved in browser local storage
 
 ## Usage
