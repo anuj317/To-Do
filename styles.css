@@ -25,6 +25,42 @@ body {
   overflow: hidden;
 }
 
+.app-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: #eef2ff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.nav-brand {
+  color: #3730a3;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: #e0e7ff;
+}
+
 .app-header {
   padding: 2rem;
   background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
