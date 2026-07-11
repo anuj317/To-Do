@@ -1,8 +1,21 @@
 :root {
   color-scheme: light;
   font-family: Inter, system-ui, sans-serif;
-  background: #eef2ff;
-  color: #111827;
+  --bg: #effaf7;
+  --surface: #ffffff;
+  --surface-soft: #ecfdf5;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #d1fae5;
+  --primary: #0f766e;
+  --primary-strong: #115e59;
+  --primary-soft: #d1faf0;
+  --accent: #0f766e;
+  --accent-soft: #dcfce7;
+  --info: #0e7490;
+  --danger: #dc2626;
+  background: var(--bg);
+  color: var(--text);
 }
 
 * {
@@ -19,7 +32,7 @@ body {
 
 .app-shell {
   width: min(100%, 720px);
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 24px;
   box-shadow: 0 24px 80px rgba(15, 23, 42, 0.12);
   overflow: hidden;
@@ -31,12 +44,12 @@ body {
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.5rem;
-  background: #eef2ff;
-  border-bottom: 1px solid #e5e7eb;
+  background: var(--surface-soft);
+  border-bottom: 1px solid #d8f5e8;
 }
 
 .nav-brand {
-  color: #3730a3;
+  color: var(--primary-strong);
   font-weight: 700;
   text-decoration: none;
   font-size: 1rem;
@@ -49,7 +62,7 @@ body {
 }
 
 .nav-links a {
-  color: #4f46e5;
+  color: var(--primary);
   text-decoration: none;
   font-weight: 600;
   padding: 0.55rem 0.75rem;
@@ -58,12 +71,12 @@ body {
 }
 
 .nav-links a:hover {
-  background: #e0e7ff;
+  background: var(--primary-soft);
 }
 
 .app-header {
   padding: 2rem;
-  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  background: linear-gradient(135deg, #10b981 0%, #0f766e 100%);
   color: white;
 }
 
@@ -91,7 +104,7 @@ body {
 .todo-form input {
   width: 100%;
   padding: 0.95rem 1rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d1fae5;
   border-radius: 14px;
   font-size: 1rem;
 }
@@ -100,7 +113,7 @@ body {
   padding: 0.95rem 1.25rem;
   border: none;
   border-radius: 14px;
-  background: #4f46e5;
+  background: var(--primary);
   color: white;
   font-weight: 600;
   cursor: pointer;
@@ -108,7 +121,7 @@ body {
 }
 
 .todo-form button:hover {
-  background: #3730a3;
+  background: var(--primary-strong);
   transform: translateY(-1px);
 }
 
@@ -122,7 +135,7 @@ body {
 }
 
 .todo-summary {
-  color: #6b7280;
+  color: var(--muted);
   font-size: 0.95rem;
 }
 
@@ -143,27 +156,27 @@ body {
 }
 
 .filter-button {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--primary-soft);
+  color: var(--primary-strong);
 }
 
 .filter-button:hover {
-  background: #dbeafe;
+  background: #bbf7d0;
 }
 
 .filter-button.active {
-  background: #4338ca;
+  background: var(--primary-strong);
   color: #ffffff;
-  border-color: #4338ca;
+  border-color: var(--primary-strong);
 }
 
 .clear-button {
-  background: #f3f4f6;
-  color: #111827;
+  background: #ecfdf5;
+  color: var(--text);
 }
 
 .clear-button:hover {
-  background: #e5e7eb;
+  background: #d1fae5;
 }
 
 .todo-list {
@@ -181,8 +194,8 @@ body {
   gap: 1rem;
   padding: 1rem 1rem;
   border-radius: 18px;
-  background: #f8fafc;
-  border: 1px solid #e5e7eb;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
   opacity: 0;
   transform: translateY(-10px) scale(0.98);
   transition: opacity 0.24s ease, transform 0.24s ease, background 0.2s ease, box-shadow 0.2s ease;
@@ -213,26 +226,26 @@ body {
   padding: 0.45rem 0.75rem;
   border-radius: 12px;
   border: 1px solid transparent;
-  background: #e5e7eb;
-  color: #111827;
+  background: #f0fdf4;
+  color: var(--text);
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
 .todo-actions button.complete {
-  color: #2563eb;
+  color: var(--info);
 }
 
 .todo-actions button.edit {
-  color: #0f766e;
+  color: var(--primary);
 }
 
 .todo-actions button.remove {
-  color: #dc2626;
+  color: var(--danger);
 }
 
 .todo-actions button:hover {
-  background: #d1d5db;
+  background: #dcfce7;
 }
 
 .todo-item.completed span {
